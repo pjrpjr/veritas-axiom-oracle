@@ -1,0 +1,151 @@
+{
+  "schema": "veritas.public_blind_commitments.v2",
+  "vault_count": 12,
+  "tsa_verified_count": 12,
+  "commitments": [
+    {
+      "capsule_id": "cap_aa1329433955df1e",
+      "recorded_at_utc": "2026-12-07T22:30:29Z",
+      "domain": "S2-27_UMA_ORACLE_AMBIGUITY_BASIS",
+      "severity": "AMBIGUITY_SPREAD",
+      "commitment_sha256": "aa1329433955df1ed73d0ef62bfb31e14a8b7264705ebb57379c5a9fd1462dda",
+      "merkle_root": "1a0008c9afd2f4a2a8c3210274f4c872dfbaa9ac31ee21d225c28d520c10324a",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
+      "tsa_tsr_sha256": "cb49c51755e370e9c9b7032f3fbb13745795682ab8ce0f0bc98b7d7c9e95c252"
+    },
+    {
+      "capsule_id": "cap_e9d0a73d71f8c84b",
+      "recorded_at_utc": "2026-12-07T22:30:29Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "e9d0a73d71f8c84b9a5366a024155db968035e5334996a3ce81c987cbdb97cfc",
+      "merkle_root": "29fa0f294d81abcbee68e9d9aff7bd8e5029e9b38be5a050855f63682ff5d725",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
+      "tsa_tsr_sha256": "a49300ab12ebb53b1f11a9dd84b8b78f23e8ef3554bc0dcad301dad867d6c688"
+    },
+    {
+      "capsule_id": "cap_06af149f060bbac5",
+      "recorded_at_utc": "2026-12-07T22:30:29Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "06af149f060bbac5c381c2bf72717ddb4bb70e65b814f2702e8d64ce1bb55bf4",
+      "merkle_root": "71e4cba87ade64262c504b9ee9deb4041f6cdb24e39afb39fee5513902100361",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
+      "tsa_tsr_sha256": "336318e3efe3ee4cab06bfde987dad6340a4a737b246e24e332bdf43e44867b5"
+    },
+    {
+      "capsule_id": "cap_9d78c94677fc0247",
+      "recorded_at_utc": "2026-12-07T22:30:29Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "9d78c94677fc02478150a82c2d22ef65eac73e98031fa95d0a0de9606af46100",
+      "merkle_root": "d15ef59873849a9870bd6c6f91be6f429c2da04530d6b80006aab860f4da7e8b",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
+      "tsa_tsr_sha256": "7208998f72c8c99760934415636b12e6301f174f144ad3dbd99e6bfcc15d802f"
+    },
+    {
+      "capsule_id": "cap_4a2f4c0b0bf73e78",
+      "recorded_at_utc": "2026-12-07T22:30:30Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "4a2f4c0b0bf73e78b69bc655eceebc5fecd4918f37e78cec56f57c925171b3bd",
+      "merkle_root": "a4a9b624774a3503b3c1ca43ee9126c4a56fc6963d1f22ce4e485a001ab91314",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:30Z",
+      "tsa_tsr_sha256": "331d4cab67c94a6fdc342f30a0e02e44e6db106c860c1d902c9393e0a64cdaf1"
+    },
+    {
+      "capsule_id": "cap_3bbfeccd1353bc0c",
+      "recorded_at_utc": "2026-12-07T22:30:30Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "3bbfeccd1353bc0c254996e1cf4ff578b7da3aeb31c5f7b39f61b47df7532980",
+      "merkle_root": "dd6e10e483ffb0cacc3d45d3c0f97a5d6d48eeebb6376a74ac1700343929bb29",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:30Z",
+      "tsa_tsr_sha256": "df6f60a05a52fd8a4dcc187410de1707af904c6e5a33a7d0935fc6bbb05de9cd"
+    },
+    {
+      "capsule_id": "cap_f35b7c46a6c380e7",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "S2-27_UMA_ORACLE_AMBIGUITY_BASIS",
+      "severity": "AMBIGUITY_SPREAD",
+      "commitment_sha256": "f35b7c46a6c380e700a6a4f2823b1a3b6f372f52a94dcc13188f510f03c364b3",
+      "merkle_root": "d0855f13f82cabf1617d329e8266a007007d96c6de6881fef29a4859198d47c1",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "a875a48ee8d12c0baac8be83a8523aa008b9e16b9ea11eefd7c898b6ddb9577f"
+    },
+    {
+      "capsule_id": "cap_38aa69935120f768",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "38aa69935120f7680371221e1f010867392265f7b2f0a13ee511002adf60753f",
+      "merkle_root": "1a1ba24cc7299492fd53e0d9917458da4d902965dc28eaca431c883ad1b5b97f",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "6c0d58ce20ecd98a6b4042b8f6d09735d79fd3bc4fc976777609a64fd61d77bb"
+    },
+    {
+      "capsule_id": "cap_4750a7ff1285442e",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "4750a7ff1285442e36c135961639e52bd84eb6cfffaf9bcc8fc96f9861f9739e",
+      "merkle_root": "812e9b83c79cdebb655a38969160561e0fe117aabaf9e7172ceae33d17511dbb",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "be4c29e441121fa547d5590058ec551e7b4b8f307eaecc0d01bafb890e8e55f5"
+    },
+    {
+      "capsule_id": "cap_0f8e4f648fbd14f3",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "0f8e4f648fbd14f357d43624f17c01ac83bb495355c0119dbcfbfe8dd8064b5f",
+      "merkle_root": "359e4a2aee3e16c37834f3276614409ef5385a5edd8337a9b716c1014b10c145",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "1d57ebc4d537fe6eb03ffcfc6ae5bd4546f6489e85d14d1c9c7e2ecde5c7b412"
+    },
+    {
+      "capsule_id": "cap_208b3b0303cc44ed",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "208b3b0303cc44ed9f0e3e2cd0859235b25a024fee3fc45e61a6f596909012c8",
+      "merkle_root": "c72909cef9536f3e678ce3f9a14f272ebcf6d625ba99b8c5430ec3e55226cd40",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "e875c050ff62157454704a71e23d630ffa987001f6c05ec2b668a9a623b0d9cd"
+    },
+    {
+      "capsule_id": "cap_9820c6212246f558",
+      "recorded_at_utc": "2026-12-07T22:30:54Z",
+      "domain": "V5-010_SEC_XBRL_SMT_FALSIFICATION",
+      "severity": "HIGH_8K_ALERT",
+      "commitment_sha256": "9820c6212246f55856c6e60f4e64766fed40c7106bc7c779532ae7a9c6db77ff",
+      "merkle_root": "8d68f5ebc772a939ca16ece915c9f2fb8b511360e707699fe79029ae0eca15e4",
+      "tsa_provider": "digicert",
+      "tsa_pki_status": 0,
+      "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
+      "tsa_tsr_sha256": "9d6d5e72aebb4fa367aaf7d9a07bd1354db87257e47b1afca89ba202e96e4be5"
+    }
+  ]
+}
