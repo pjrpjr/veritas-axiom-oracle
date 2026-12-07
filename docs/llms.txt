@@ -1,11 +1,22 @@
-# Veritas Axiom Oracle
+# Veritas Axiom Oracle (v2.1.0)
 
-> Zero-dependency exact rational polytope arbitrage, SEC XBRL GAAP conservation solver, finite-field ZK R1CS twin-witness prover, and commit-reveal blind proof MCP server with native Base Mainnet USDC x402 clearing.
+> Four-pillar formal verification & exact rational clearing engine: (P1) Base/Arbitrum flash-loan polytope & UMA reactor, (P2) Lean 4.36.0 + `leanchecker` theorem library & SEC EDGAR GAAP falsifier, (P3) Circom 2.2.3 Groth16 + 100% RFC-3161 TSA commit-reveal blind-proof auction, and (P4) strictly defensive verified-source EVM block listener & SymPy GF(257) Gröbner-basis / Z3 Circom auditor.
 
 ## Live Documentation & Discovery
-- Landing & Browser Verifier: https://pjrpjr.github.io/veritas-axiom-oracle/
+- Live 4-Pillar Web Terminal: https://pjrpjr.github.io/veritas-axiom-oracle/
 - Source Repository (MIT): https://github.com/pjrpjr/veritas-axiom-oracle
+- Static Verified Blind Commitments Fallback: https://pjrpjr.github.io/veritas-axiom-oracle/blind_commitments.json
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Fveritas-axiom-oracle/versions/1.0.0
+
+## Live CORS-Enabled Public HTTPS Telemetry API (`https://veritas.fastmesh.dev`)
+- `GET https://veritas.fastmesh.dev/health` — Full 4-pillar status, `tsa_coverage_ratio`, `flash_pools_ok`, `uma_logs_ok`, `sec_violations_detected`, Lean 4, Groth16 & ZK audit counters.
+- `GET https://veritas.fastmesh.dev/pillars` — 4-pillar structured verification matrix.
+- `GET https://veritas.fastmesh.dev/signals` — Live Polymarket polytope, Base/Arbitrum Uniswap V3 + Aerodrome DEX pools, Base Aave V3 health-factor watchlist, Polygon UMA OO V2 events, SEC GAAP & block listener summary.
+- `GET https://veritas.fastmesh.dev/capsules` — 100% `PKIStatus=0` RFC-3161 TSA verified commit-reveal blind capsule vault & Merkle root.
+- `GET https://veritas.fastmesh.dev/certificates` — Lean 4.36.0 + `leanchecker` verified theorems & dynamically compiled live settlement certificates.
+- `GET https://veritas.fastmesh.dev/auctions` — Live Circom 2.2.3 Groth16 proved + RFC-3161 timestamped blind-proof auction feed & Solidity calldata (zero private witness leakage).
+- `GET https://veritas.fastmesh.dev/zk-audit` — Defensive SymPy GF(257) Lex Gröbner-basis & Z3 symbolic uniqueness formal audit across production open-source Circom repositories.
+- `GET https://veritas.fastmesh.dev/blocks` — Live Ethereum/Base/Arbitrum verified-source deployment listener & RFC 9116 `security.txt` / audit program index.
 
 ## Live Streamable HTTP x402 MCP Endpoints (Base Mainnet USDC, Zero API Keys)
 1. Veritas Polytope & Oracle Shield (`$0.25` / call cold, `$0.025` cached, `$0` fail-closed on invalid input):

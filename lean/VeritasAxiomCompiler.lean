@@ -277,6 +277,51 @@ theorem implication_ladder_arb_guaranteed_profit
       simp
       omega
 
+/--
+  Multi-outcome combinatorial ladder implication transitivity:
+  if `highHit → midHit` and `midHit → lowHit` across all worlds `w`, then
+  (1) `highHit → lowHit` holds transitively, and
+  (2) whenever `bidHigh > askLow` and `payout ≥ 0`, buying `lowHit` at `askLow`
+  and shorting `highHit` at `bidHigh` yields strictly positive profit in every world `w`.
+-/
+theorem ladder_implication_transitivity
+    {α : Type} (lowHit midHit highHit : α → Bool) (payout askLow bidHigh : Int)
+    (hPayNonneg : payout ≥ 0)
+    (hHighMid : ∀ w : α, highHit w = true → midHit w = true)
+    (hMidLow : ∀ w : α, midHit w = true → lowHit w = true)
+    (hInv : bidHigh > askLow) :
+    (∀ w : α, highHit w = true → lowHit w = true) ∧
+    (∀ w : α,
+      ((if lowHit w then payout else 0) - askLow) +
+      (bidHigh - (if highHit w then payout else 0)) > 0) := by
+  have hTrans : ∀ w : α, highHit w = true → lowHit w = true :=
+    fun w hHigh => hMidLow w (hHighMid w hHigh)
+  exact ⟨hTrans, implication_ladder_arb_guaranteed_profit lowHit highHit payout askLow bidHigh hPayNonneg hTrans hInv⟩
+
+/--
+  General `k`-step combinatorial strike-ladder implication transitivity by induction:
+  if every adjacent pair satisfies `hits (i + 1) w = true → hits i w = true`,
+  then for all `i ≤ j`, `hits j w = true → hits i w = true`.
+-/
+theorem ladder_chain_implication_monotone
+    {α : Type} (hits : Nat → α → Bool)
+    (hAdj : ∀ i (w : α), hits (i + 1) w = true → hits i w = true)
+    (i j : Nat) (hLe : i ≤ j) (w : α) :
+    hits j w = true → hits i w = true := by
+  induction j with
+  | zero =>
+    have hi : i = 0 := by omega
+    subst hi
+    exact id
+  | succ k ih =>
+    intro hSucc
+    if hEq : i = k + 1 then
+      subst hEq
+      exact hSucc
+    else
+      have hLeK : i ≤ k := by omega
+      exact ih hLeK (hAdj k w hSucc)
+
 /-! ## 2. SEC GAAP Accounting Conservation Theorems -/
 
 /-- Extended GAAP balance sheet identity including mezzanine/temporary equity and minority interest. -/
@@ -435,5 +480,169 @@ theorem spear_shield_settlement_lock
   constructor
   · exact hBound
   · omega
+
+/-- Exact floored 2-hop DEX flash-loan return over `Nat` with fee rates `fee1, fee2` per `feeDenom`. -/
+def twoHopFlashGrossReturn (principal buyPrice sellPrice fee1 fee2 feeDenom : Nat) : Nat :=
+  (principal * sellPrice * (feeDenom - fee1) * (feeDenom - fee2)) / (buyPrice * feeDenom * feeDenom)
+
+/-- Exact floored flash-loan repayment floor `(principal * (feeDenom + flashFee)) / feeDenom`. -/
+def flashLoanRepayFloor (principal flashFee feeDenom : Nat) : Nat :=
+  (principal * (feeDenom + flashFee)) / feeDenom
+
+/--
+  Multi-hop DEX flash-loan fee composition & break-even spread theorem:
+  if `sellPrice * (feeDenom - fee1) * (feeDenom - fee2) ≤ buyPrice * (feeDenom + flashFee) * feeDenom`
+  with `buyPrice > 0` and `feeDenom > 0`, then for ANY borrowed `principal : Nat`:
+  (1) Exact cross-multiplied gross return is at most the exact repayment numerator;
+  (2) Floored 2-hop DEX output never exceeds `flashLoanRepayFloor`, proving zero pre-gas arb exists.
+-/
+theorem flash_arb_fee_breakeven_bound
+    (principal buyPrice sellPrice fee1 fee2 flashFee feeDenom : Nat)
+    (hBuyPos : buyPrice > 0)
+    (hDenomPos : feeDenom > 0)
+    (hSpreadLe : sellPrice * (feeDenom - fee1) * (feeDenom - fee2) ≤
+                 buyPrice * (feeDenom + flashFee) * feeDenom) :
+    principal * sellPrice * (feeDenom - fee1) * (feeDenom - fee2) ≤
+      principal * buyPrice * (feeDenom + flashFee) * feeDenom ∧
+    twoHopFlashGrossReturn principal buyPrice sellPrice fee1 fee2 feeDenom ≤
+      flashLoanRepayFloor principal flashFee feeDenom := by
+  have hScaled :
+      principal * (sellPrice * (feeDenom - fee1) * (feeDenom - fee2)) ≤
+      principal * (buyPrice * (feeDenom + flashFee) * feeDenom) :=
+    Nat.mul_le_mul_left principal hSpreadLe
+  have hExact :
+      principal * sellPrice * (feeDenom - fee1) * (feeDenom - fee2) ≤
+      principal * buyPrice * (feeDenom + flashFee) * feeDenom := by
+    simpa [Nat.mul_assoc] using hScaled
+  constructor
+  · exact hExact
+  · unfold twoHopFlashGrossReturn flashLoanRepayFloor
+    have hDivLe :
+        (principal * sellPrice * (feeDenom - fee1) * (feeDenom - fee2)) / (buyPrice * feeDenom * feeDenom) ≤
+        (principal * buyPrice * (feeDenom + flashFee) * feeDenom) / (buyPrice * feeDenom * feeDenom) :=
+      Nat.div_le_div_right hExact
+    have hFactorPos : buyPrice * feeDenom > 0 := Nat.mul_pos hBuyPos hDenomPos
+    have hNumEq :
+        principal * buyPrice * (feeDenom + flashFee) * feeDenom =
+        (buyPrice * feeDenom) * (principal * (feeDenom + flashFee)) := by
+      ac_rfl
+    have hDenEq :
+        buyPrice * feeDenom * feeDenom =
+        (buyPrice * feeDenom) * feeDenom := by
+      ac_rfl
+    rw [hNumEq, hDenEq, Nat.mul_div_mul_left _ _ hFactorPos] at hDivLe
+    exact hDivLe
+
+/--
+  Positive counterpart of `flash_arb_fee_breakeven_bound`:
+  when `principal > 0` and the 2-hop price ratio strictly exceeds composed DEX + flash-loan fees,
+  exact cross-multiplied 2-hop return strictly exceeds flash-loan repayment.
+-/
+theorem flash_arb_two_hop_positive_spread
+    (principal buyPrice sellPrice fee1 fee2 flashFee feeDenom : Nat)
+    (hPrinPos : principal > 0)
+    (hSpreadGt : sellPrice * (feeDenom - fee1) * (feeDenom - fee2) >
+                 buyPrice * (feeDenom + flashFee) * feeDenom) :
+    principal * sellPrice * (feeDenom - fee1) * (feeDenom - fee2) >
+      principal * buyPrice * (feeDenom + flashFee) * feeDenom := by
+  have hStrict :
+      principal * (buyPrice * (feeDenom + flashFee) * feeDenom) <
+      principal * (sellPrice * (feeDenom - fee1) * (feeDenom - fee2)) :=
+    Nat.mul_lt_mul_of_pos_left hSpreadGt hPrinPos
+  simpa [Nat.mul_assoc] using hStrict
+
+/--
+  Fixed-point health factor scaled by `wad` (e.g., `10^18` on Aave V3):
+  `HF = (collateralBase * liqThresholdBps * wad) / (debtBase * bpsDenom)`.
+-/
+def scaledHealthFactor (collateralBase liqThresholdBps debtBase bpsDenom wad : Nat) : Nat :=
+  (collateralBase * liqThresholdBps * wad) / (debtBase * bpsDenom)
+
+/-- Exact integer Aave V3 / Morpho Blue liquidation eligibility predicate (`HF < 1.0`). -/
+def IsLiquidatablePosition (collateralBase liqThresholdBps debtBase bpsDenom : Nat) : Prop :=
+  debtBase > 0 ∧ collateralBase * liqThresholdBps < debtBase * bpsDenom
+
+/--
+  Aave V3 / Morpho Blue liquidation health-factor threshold invariant:
+  for any positive `debtBase`, `bpsDenom`, and fixed-point scale `wad` (e.g., `10^18`),
+  a borrower position is liquidatable (`collateralBase * liqThresholdBps < debtBase * bpsDenom`)
+  if and only if its exact integer-floored `scaledHealthFactor < wad`.
+-/
+theorem health_factor_liquidation_eligibility
+    (collateralBase liqThresholdBps debtBase bpsDenom wad : Nat)
+    (hDebtPos : debtBase > 0)
+    (hBpsPos : bpsDenom > 0)
+    (hWadPos : wad > 0) :
+    IsLiquidatablePosition collateralBase liqThresholdBps debtBase bpsDenom ↔
+      scaledHealthFactor collateralBase liqThresholdBps debtBase bpsDenom wad < wad := by
+  have hDenPos : debtBase * bpsDenom > 0 := Nat.mul_pos hDebtPos hBpsPos
+  unfold IsLiquidatablePosition scaledHealthFactor
+  rw [Nat.div_lt_iff_lt_mul hDenPos]
+  have hComm : wad * (debtBase * bpsDenom) = (debtBase * bpsDenom) * wad := Nat.mul_comm _ _
+  rw [hComm]
+  constructor
+  · intro ⟨_, hLt⟩
+    exact Nat.mul_lt_mul_of_pos_right hLt hWadPos
+  · intro hMulLt
+    exact ⟨hDebtPos, Nat.lt_of_mul_lt_mul_right hMulLt⟩
+
+/--
+  Solvent counterpart of `health_factor_liquidation_eligibility`:
+  when `collateralBase * liqThresholdBps ≥ debtBase * bpsDenom`, the position is strictly
+  non-liquidatable and `scaledHealthFactor ≥ wad`.
+-/
+theorem health_factor_solvent_non_liquidatable
+    (collateralBase liqThresholdBps debtBase bpsDenom wad : Nat)
+    (hDebtPos : debtBase > 0)
+    (hBpsPos : bpsDenom > 0)
+    (hWadPos : wad > 0)
+    (hSolvent : collateralBase * liqThresholdBps ≥ debtBase * bpsDenom) :
+    ¬ IsLiquidatablePosition collateralBase liqThresholdBps debtBase bpsDenom ∧
+    scaledHealthFactor collateralBase liqThresholdBps debtBase bpsDenom wad ≥ wad := by
+  have hNotLiq : ¬ IsLiquidatablePosition collateralBase liqThresholdBps debtBase bpsDenom := by
+    intro hLiq
+    exact Nat.not_lt.mpr hSolvent hLiq.2
+  have hIff := health_factor_liquidation_eligibility collateralBase liqThresholdBps debtBase bpsDenom wad hDebtPos hBpsPos hWadPos
+  have hNotLt : ¬ (scaledHealthFactor collateralBase liqThresholdBps debtBase bpsDenom wad < wad) :=
+    fun hLt => hNotLiq (hIff.2 hLt)
+  exact ⟨hNotLiq, Nat.le_of_not_lt hNotLt⟩
+
+/-! ## 4. Commit-Reveal Blind-Proof Auction Escrow Conservation Theorems -/
+
+/--
+  Commit-Reveal VCG / exclusive blind-proof auction escrow conservation (`VeritasBlindProofAuction.sol`):
+  with `treasuryFee = (deposit * gainshareBps) / denom` and `sellerPayout = deposit - treasuryFee`:
+  (1) Exact split conservation: `sellerPayout + treasuryFee = deposit` (zero wei drift/creation);
+  (2) Bounded treasury gainshare: `treasuryFee ≤ deposit`;
+  (3) Settled reveal escrow invariance: `preEscrow + deposit - sellerPayout - treasuryFee = preEscrow`;
+  (4) 100% buyer refund invariance on reveal expiry (`refundExpiredReveal`): `preEscrow + deposit - deposit = preEscrow`.
+-/
+theorem auction_escrow_conservation_and_split
+    (preEscrow deposit gainshareBps denom : Nat)
+    (hDenomPos : denom > 0)
+    (hGainBound : gainshareBps ≤ denom) :
+    let treasuryFee := (deposit * gainshareBps) / denom
+    let sellerPayout := deposit - treasuryFee
+    sellerPayout + treasuryFee = deposit ∧
+    treasuryFee ≤ deposit ∧
+    preEscrow + deposit - sellerPayout - treasuryFee = preEscrow ∧
+    preEscrow + deposit - deposit = preEscrow := by
+  dsimp only
+  have hFeeLe : (deposit * gainshareBps) / denom ≤ deposit :=
+    (floor_fee_rounding_bound deposit gainshareBps denom hDenomPos).2 hGainBound
+  omega
+
+/--
+  Pull-over-push outbid escrow conservation (`bidExclusiveWindow` + `withdrawOutbidRefund`):
+  when a strictly higher bid `newBid > prevBid` supersedes `prevBid`, withdrawing `prevBid`
+  preserves exact escrow accounting (`preEscrow + prevBid + newBid - prevBid = preEscrow + newBid`)
+  and strictly increases locked winning-bid escrow (`preEscrow + newBid > preEscrow + prevBid`).
+-/
+theorem auction_outbid_refund_conservation
+    (preEscrow prevBid newBid : Nat)
+    (hOutbid : newBid > prevBid) :
+    preEscrow + prevBid + newBid - prevBid = preEscrow + newBid ∧
+    preEscrow + newBid > preEscrow + prevBid := by
+  omega
 
 end VeritasAxiomCompiler

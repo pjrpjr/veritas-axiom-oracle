@@ -6,7 +6,7 @@
     "url": "https://github.com/pjrpjr/veritas-axiom-oracle",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "2.1.0",
   "remotes": [
     {
       "type": "streamable-http",

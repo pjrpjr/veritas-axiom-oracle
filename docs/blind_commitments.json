@@ -1,7 +1,10 @@
 {
-  "schema": "veritas.public_blind_commitments.v2",
+  "schema": "veritas.public_blind_commitments.v2.1",
+  "live_api": "https://veritas.fastmesh.dev/auctions",
   "vault_count": 12,
   "tsa_verified_count": 12,
+  "tsa_coverage_ratio": 1.0,
+  "groth16_verified_count": 6,
   "commitments": [
     {
       "capsule_id": "cap_aa1329433955df1e",
@@ -13,7 +16,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
-      "tsa_tsr_sha256": "cb49c51755e370e9c9b7032f3fbb13745795682ab8ce0f0bc98b7d7c9e95c252"
+      "tsa_tsr_sha256": "cb49c51755e370e9c9b7032f3fbb13745795682ab8ce0f0bc98b7d7c9e95c252",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_e9d0a73d71f8c84b",
@@ -25,7 +29,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
-      "tsa_tsr_sha256": "a49300ab12ebb53b1f11a9dd84b8b78f23e8ef3554bc0dcad301dad867d6c688"
+      "tsa_tsr_sha256": "a49300ab12ebb53b1f11a9dd84b8b78f23e8ef3554bc0dcad301dad867d6c688",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_06af149f060bbac5",
@@ -37,7 +42,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
-      "tsa_tsr_sha256": "336318e3efe3ee4cab06bfde987dad6340a4a737b246e24e332bdf43e44867b5"
+      "tsa_tsr_sha256": "336318e3efe3ee4cab06bfde987dad6340a4a737b246e24e332bdf43e44867b5",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_9d78c94677fc0247",
@@ -49,7 +55,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:29Z",
-      "tsa_tsr_sha256": "7208998f72c8c99760934415636b12e6301f174f144ad3dbd99e6bfcc15d802f"
+      "tsa_tsr_sha256": "7208998f72c8c99760934415636b12e6301f174f144ad3dbd99e6bfcc15d802f",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_4a2f4c0b0bf73e78",
@@ -61,7 +68,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:30Z",
-      "tsa_tsr_sha256": "331d4cab67c94a6fdc342f30a0e02e44e6db106c860c1d902c9393e0a64cdaf1"
+      "tsa_tsr_sha256": "331d4cab67c94a6fdc342f30a0e02e44e6db106c860c1d902c9393e0a64cdaf1",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_3bbfeccd1353bc0c",
@@ -73,7 +81,8 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:30Z",
-      "tsa_tsr_sha256": "df6f60a05a52fd8a4dcc187410de1707af904c6e5a33a7d0935fc6bbb05de9cd"
+      "tsa_tsr_sha256": "df6f60a05a52fd8a4dcc187410de1707af904c6e5a33a7d0935fc6bbb05de9cd",
+      "groth16_verified": false
     },
     {
       "capsule_id": "cap_f35b7c46a6c380e7",
@@ -85,7 +94,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "a875a48ee8d12c0baac8be83a8523aa008b9e16b9ea11eefd7c898b6ddb9577f"
+      "tsa_tsr_sha256": "a875a48ee8d12c0baac8be83a8523aa008b9e16b9ea11eefd7c898b6ddb9577f",
+      "groth16_verified": true,
+      "keccak_commitment": "0x4e536330be822a6bdfa9e27aec23cb13a5aa1cfee56be5118466011b0b449d9e",
+      "domain_tag": 2001
     },
     {
       "capsule_id": "cap_38aa69935120f768",
@@ -97,7 +109,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "6c0d58ce20ecd98a6b4042b8f6d09735d79fd3bc4fc976777609a64fd61d77bb"
+      "tsa_tsr_sha256": "6c0d58ce20ecd98a6b4042b8f6d09735d79fd3bc4fc976777609a64fd61d77bb",
+      "groth16_verified": true,
+      "keccak_commitment": "0x3f6d251eaa13cefa173b49366185a4a56b75cbf973d0c636fecc026712e5270c",
+      "domain_tag": 1001
     },
     {
       "capsule_id": "cap_4750a7ff1285442e",
@@ -109,7 +124,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "be4c29e441121fa547d5590058ec551e7b4b8f307eaecc0d01bafb890e8e55f5"
+      "tsa_tsr_sha256": "be4c29e441121fa547d5590058ec551e7b4b8f307eaecc0d01bafb890e8e55f5",
+      "groth16_verified": true,
+      "keccak_commitment": "0x084b55a64689d74035efb54f10987f2ba3506c7474327d0147b8fe34058cac0f",
+      "domain_tag": 1001
     },
     {
       "capsule_id": "cap_0f8e4f648fbd14f3",
@@ -121,7 +139,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "1d57ebc4d537fe6eb03ffcfc6ae5bd4546f6489e85d14d1c9c7e2ecde5c7b412"
+      "tsa_tsr_sha256": "1d57ebc4d537fe6eb03ffcfc6ae5bd4546f6489e85d14d1c9c7e2ecde5c7b412",
+      "groth16_verified": true,
+      "keccak_commitment": "0x52e45680ec3fbc0411b0fb4edfc9838be5638acbc9b0a4e51a4e6fe56621d229",
+      "domain_tag": 1001
     },
     {
       "capsule_id": "cap_208b3b0303cc44ed",
@@ -133,7 +154,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "e875c050ff62157454704a71e23d630ffa987001f6c05ec2b668a9a623b0d9cd"
+      "tsa_tsr_sha256": "e875c050ff62157454704a71e23d630ffa987001f6c05ec2b668a9a623b0d9cd",
+      "groth16_verified": true,
+      "keccak_commitment": "0x2bfc9a7a0807dc39e854356230d57cb0dccb1d7e7f19dd6a46170e942299a44d",
+      "domain_tag": 1001
     },
     {
       "capsule_id": "cap_9820c6212246f558",
@@ -145,7 +169,10 @@
       "tsa_provider": "digicert",
       "tsa_pki_status": 0,
       "tsa_gen_time_utc": "2026-12-07T22:30:54Z",
-      "tsa_tsr_sha256": "9d6d5e72aebb4fa367aaf7d9a07bd1354db87257e47b1afca89ba202e96e4be5"
+      "tsa_tsr_sha256": "9d6d5e72aebb4fa367aaf7d9a07bd1354db87257e47b1afca89ba202e96e4be5",
+      "groth16_verified": true,
+      "keccak_commitment": "0xa9537d87d64cf2b9372ee01b0c78ba0cc60346d4cb4c2f140c8cfa33d7c0c2fb",
+      "domain_tag": 1001
     }
   ]
 }
