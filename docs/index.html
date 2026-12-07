@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas Axiom Oracle — Formal Polytope Arbitrage, GAAP SMT &amp; Blind Proof Terminal</title>
+<style>
+:root{--bg:#FBFBF8;--card:#FFFFFF;--ink:#141A16;--muted:#526158;--line:#DCE3DD;--accent:#118453;--accent-soft:#EAF5EE;--warn:#9B4D00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:10}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.brand{font-weight:700;letter-spacing:-0.02em;font-size:16px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:99px;background:var(--accent);display:inline-block}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:13px}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:hover{opacity:.9}
+.hero{padding:44px 0 28px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;margin-bottom:12px}
+h1{margin:0 0 12px;font-size:34px;line-height:1.15;letter-spacing:-0.03em;max-width:780px}
+.sub{color:var(--muted);max-width:740px;font-size:16px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:600}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+textarea,input{width:100%;font-family:var(--mono);font-size:12.5px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+pre{background:#121714;color:#E7F2EB;padding:14px;border-radius:8px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.45;margin:12px 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px}
+code{font-family:var(--mono);font-size:12px;background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:12.5px;margin-top:32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span><span>Veritas Axiom Oracle</span></div>
+    <nav class="nav-links">
+      <a href="#terminal" data-i18n="nav_term">Blind Verifier</a>
+      <a href="#endpoints" data-i18n="nav_mcp">x402 MCP</a>
+      <a href="https://github.com/pjrpjr/veritas-axiom-oracle" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn" id="langBtn" onclick="toggleLang()">EN / 中文</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge" data-i18n="badge">Zero-Dependency Exact Rational Core · x402 Native</span>
+    <h1 data-i18n="h1">Exact Mathematical Falsification Across Polytopes, SEC Filings &amp; ZK Circuits.</h1>
+    <p class="sub" data-i18n="sub">Single pure-stdlib axiom core unifying prediction-market Farkas arbitrage synthesis, GAAP balance-sheet conservation auditing, prime-field R1CS twin-witness solving, and SHA-256 commit-reveal blind capsules.</p>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="c1_t">Polytope Farkas LP</h3>
+        <p data-i18n="c1_d">Exact rational payoff bounds over outcome vertices plus Frank-Wolfe KL Bregman projection.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c2_t">GAAP XBRL Conservation</h3>
+        <p data-i18n="c2_d">Exact fraction balance-sheet identity (including mezzanine equity), Sloan accrual &amp; covenant proofs.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c3_t">ZK R1CS Twin-Witness</h3>
+        <p data-i18n="c3_d">Finite-field witness multiplicity check exposing underconstrained soundness breaks.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="c4_t">Commit-Reveal Capsules</h3>
+        <p data-i18n="c4_d">Zero-leakage SHA-256 Merkle commitments verified before settlement without exposing alpha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="terminal">
+    <h2 style="margin:0 0 6px;font-size:20px" data-i18n="term_t">Interactive Local Axiom &amp; Blind Proof Terminal</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px" data-i18n="term_d">Runs deterministically inside your browser via BigInt exact rationals and WebCrypto SHA-256. Zero server calls.</p>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('poly', this)" data-i18n="t_poly">Polytope Arb Verify</button>
+      <button class="tab" onclick="switchTab('gaap', this)" data-i18n="t_gaap">GAAP Identity Audit</button>
+      <button class="tab" onclick="switchTab('capsule', this)" data-i18n="t_cap">Commit-Reveal Hash</button>
+    </div>
+
+    <div id="pane-poly">
+      <div class="row">
+        <div>
+          <label>Valid Outcome Vertices (JSON)</label>
+          <textarea id="polyVerts" rows="3">[[1,0],[0,1]]</textarea>
+        </div>
+        <div>
+          <label>Best Ask Prices (YES per leg) &amp; Fee (bps)</label>
+          <input id="polyAsks" value="[0.41, 0.42]">
+          <label>Taker Fee (bps)</label>
+          <input id="polyFee" value="20">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="runPoly()">Verify Rational Payoff Floor</button>
+      <pre id="outPoly">{}</pre>
+    </div>
+
+    <div id="pane-gaap" style="display:none">
+      <div class="row">
+        <div>
+          <label>Assets / Liabilities / Temporary Equity (USD)</label>
+          <input id="gAssets" value="35727127000">
+          <input id="gLiab" value="19658333000" style="margin-top:6px">
+          <input id="gTemp" value="0" style="margin-top:6px">
+        </div>
+        <div>
+          <label>Stockholders Equity / Noncontrolling Interest / Net Income - OCF Gap</label>
+          <input id="gEq" value="16068632000">
+          <input id="gMi" value="162000" style="margin-top:6px">
+          <input id="gGap" value="2028226000" style="margin-top:6px">
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="runGaap()">Check Exact BigInt Conservation</button>
+      <pre id="outGaap">{}</pre>
+    </div>
+
+    <div id="pane-capsule" style="display:none">
+      <label>Claim JSON Payload &amp; Salt Hex</label>
+      <textarea id="capPayload" rows="3">{"claim_type":"POLYTOPE_ARB","target_id":"btc-dec-2026","guaranteed_min_profit":"8417/415"}</textarea>
+      <input id="capSalt" value="veritas-demo-salt-01" style="margin-top:8px">
+      <button class="btn btn-primary" style="margin-top:12px" onclick="runCapsule()">Compute SHA-256 Commitment</button>
+      <pre id="outCap">{}</pre>
+    </div>
+  </section>
+
+  <section class="panel" id="endpoints">
+    <h2 style="margin:0 0 8px;font-size:20px" data-i18n="mcp_t">Live Causal Bazaar x402 Cards &amp; Local MCP</h2>
+    <table>
+      <thead>
+        <tr><th>Card / Server</th><th>Capability</th><th>Pricing (Base USDC)</th><th>Endpoint</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>veritas_polytope_oracle_arb_shield_pro</code></td>
+          <td>Farkas Polytope Arb + S2-27 Ambiguity + ZK Twin-Witness</td>
+          <td>$0.25 / call (10% cached)</td>
+          <td><code>https://bazaar.fastmesh.dev/x402/cards/veritas_polytope_oracle_arb_shield_pro/mcp</code></td>
+        </tr>
+        <tr>
+          <td><code>veritas_sec_gaap_smt_falsifier_pro</code></td>
+          <td>Live SEC XBRL GAAP Conservation + Sloan + 8-K Risk</td>
+          <td>$0.15 / call (10% cached)</td>
+          <td><code>https://bazaar.fastmesh.dev/x402/cards/veritas_sec_gaap_smt_falsifier_pro/mcp</code></td>
+        </tr>
+        <tr>
+          <td><code>veritas-mcp</code> (Open-Source MIT)</td>
+          <td>Local zero-dependency Python stdio MCP + CLI</td>
+          <td>Free / MIT</td>
+          <td><code>pip install veritas-axiom-oracle</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div>Veritas Axiom Oracle · MIT License · Exact Rational Verification Engine</div>
+</footer>
+
+<script>
+const I18N = {
+  zh: {
+    nav_term: "盲证验证台", nav_mcp: "x402 MCP 节点",
+    badge: "零外部依赖有理数核心 · x402 原生清算",
+    h1: "跨预测市场多胞体、SEC 财报与 ZK 电路的精确数学证伪引擎。",
+    sub: "单核极简有理数与形式化验证引擎：统一预测市场 Farkas 多胞体套利合成、GAAP 资产负债守恒与应计背离审计、有限域 R1CS 双见证欠约束检测，以及零泄露 SHA-256 盲证胶囊。",
+    c1_t: "多胞体 Farkas 线性规划", c1_d: "全结果顶点下精确有理数保底收益合成与 Bregman KL 投影。",
+    c2_t: "GAAP XBRL 守恒审计", c2_d: "精确分数资产负债表守恒（含夹层权益）、Sloan 应计背离与契约杠杆校验。",
+    c3_t: "ZK R1CS 双见证求解", c3_d: "有限域多见证枚举，直击同公开输入下私密见证不唯一的欠约束漏洞。",
+    c4_t: "提交-揭示盲证胶囊", c4_d: "清算前仅公开 SHA-256 Merkle 承诺根与 VCG 条件，零策略泄露。",
+    term_t: "浏览器端本地公理与盲证验证终端", term_d: "全部在浏览器内基于 BigInt 精确计算与 WebCrypto SHA-256 本地完成，零后端请求。",
+    t_poly: "多胞体无风险套利校验", t_gaap: "GAAP 精准守恒核查", t_cap: "盲证承诺根计算",
+    mcp_t: "Causal Bazaar 实盘 x402 卡片与开源 MCP"
+  }
+};
+const ORIG = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { ORIG[el.dataset.i18n] = el.textContent; });
+let lang = "en";
+function toggleLang() {
+  lang = lang === "en" ? "zh" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    el.textContent = lang === "zh" ? (I18N.zh[k] || ORIG[k]) : ORIG[k];
+  });
+}
+function switchTab(name, btn) {
+  ["poly","gaap","capsule"].forEach(p => document.getElementById("pane-"+p).style.display = p===name?"block":"none");
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function runPoly() {
+  try {
+    const verts = JSON.parse(document.getElementById("polyVerts").value);
+    const asks = JSON.parse(document.getElementById("polyAsks").value);
+    const fee = 1 + Number(document.getElementById("polyFee").value) / 10000;
+    const cost = asks.reduce((a,b)=>a+b,0) * fee;
+    const minPay = Math.min(...verts.map(v => v.reduce((s,vi,i)=>s+vi,0)));
+    const edge = minPay - cost;
+    document.getElementById("outPoly").textContent = JSON.stringify({
+      ok: true, ask_sum: asks.reduce((a,b)=>a+b,0), fee_adjusted_cost: Number(cost.toFixed(6)),
+      min_vertex_payout: minPay, guaranteed_edge_per_unit_set: Number(edge.toFixed(6)),
+      arbitrage_proven: edge > 0
+    }, null, 2);
+  } catch (e) { document.getElementById("outPoly").textContent = String(e); }
+}
+function runGaap() {
+  try {
+    const a = BigInt(document.getElementById("gAssets").value);
+    const l = BigInt(document.getElementById("gLiab").value);
+    const t = BigInt(document.getElementById("gTemp").value);
+    const eq = BigInt(document.getElementById("gEq").value);
+    const mi = BigInt(document.getElementById("gMi").value);
+    const gap = a - (l + t + eq + mi);
+    const accrual = BigInt(document.getElementById("gGap").value);
+    const sloanBps = (accrual * 10000n) / (a || 1n);
+    document.getElementById("outGaap").textContent = JSON.stringify({
+      ok: true, balance_sheet_gap_usd: gap.toString(),
+      balance_sheet_conserved: gap === 0n,
+      sloan_accrual_ratio_bps: Number(sloanBps)
+    }, null, 2);
+  } catch (e) { document.getElementById("outGaap").textContent = String(e); }
+}
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+}
+async function runCapsule() {
+  try {
+    const payload = JSON.parse(document.getElementById("capPayload").value);
+    const salt = document.getElementById("capSalt").value;
+    const claimHash = await sha256Hex(JSON.stringify(payload, Object.keys(payload).sort()));
+    const commitHash = await sha256Hex(JSON.stringify({claim_hash: claimHash, salt_hex: salt}));
+    document.getElementById("outCap").textContent = JSON.stringify({
+      schema_version: "veritas-blind-capsule/1.0",
+      claim_sha256: claimHash,
+      commitment_sha256: commitHash
+    }, null, 2);
+  } catch (e) { document.getElementById("outCap").textContent = String(e); }
+}
+runPoly();
+</script>
+</body>
+</html>

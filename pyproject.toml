@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritas-axiom-oracle"
+version = "1.0.0"
+description = "Zero-dependency exact rational polytope arbitrage, GAAP conservation falsifier, ZK twin-witness solver, and commit-reveal blind proof capsule MCP/CLI engine."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Veritas Axiom Contributors"}
+]
+keywords = ["mcp", "x402", "arbitrage", "polymarket", "sec-edgar", "zk", "formal-verification"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/veritas-axiom-oracle/"
+Repository = "https://github.com/pjrpjr/veritas-axiom-oracle"
+
+[project.scripts]
+veritas-oracle = "veritas_oracle.cli:main"
+veritas-mcp = "veritas_oracle.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
